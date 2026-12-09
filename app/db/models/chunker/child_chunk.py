@@ -6,6 +6,7 @@ from sqlalchemy import ForeignKey, Integer, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from pgvector.sqlalchemy import VECTOR
 
 if TYPE_CHECKING:
     from app.db.models.chunker.document_chunk import DocumentChunk
@@ -25,3 +26,5 @@ class DocumentChildChunk(Base):
     token_count: Mapped[int] = mapped_column(Integer, nullable=False)
 
     parent: Mapped["DocumentChunk"] = relationship(back_populates="children")
+
+    embedding: Mapped[list[float] | None] = mapped_column(VECTOR(1536), nullable=True)

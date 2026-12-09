@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import SecretStr
 
 
 class Settings(BaseSettings):
@@ -28,6 +29,8 @@ class Settings(BaseSettings):
 
     TOKENIZER_ENCODING: str
 
+    OPENAI_API_KEY: SecretStr | None = None
+    OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
 
 
 settings = Settings()
