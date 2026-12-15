@@ -1,5 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import SecretStr
+from arq.connections import RedisSettings
+from typing import ClassVar
 
 
 class Settings(BaseSettings):
@@ -22,15 +24,15 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int
     REFRESH_TOKEN_EXPIRE_DAYS: int
 
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        extra="ignore",
-    )
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     TOKENIZER_ENCODING: str
 
     OPENAI_API_KEY: SecretStr | None = None
     OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
+
+    REDIS_SETTINGS: ClassVar[RedisSettings] = RedisSettings(host="redis", port=6379)
+    QUEUE_NAME: str = "rag:demo"
 
 
 settings = Settings()
