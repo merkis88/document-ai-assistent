@@ -1,8 +1,8 @@
-import asyncio
 import logging
 
 from app.core.config import settings
 from arq.connections import ArqRedis
+from app.modules.rag.orchestrator import DocumentOrchestrator
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 async def process_document(ctx: dict, document_id: int) -> None:
     logger.info("Started processing document_id=%s", document_id)
-    await asyncio.sleep(2)
+    await DocumentOrchestrator().process(document_id)
     logger.info("Finished processing document_id=%s", document_id)
 
 
