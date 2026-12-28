@@ -12,7 +12,7 @@ from app.db.models.chunker.document import DocumentStatus
 from app.modules.rag.chunker.child_chunker import ChildChunker
 from app.modules.rag.chunker.document_chunker import DocumentChunker
 from app.modules.rag.chunker.tiktoker_counter import TiktokCounter
-from app.modules.rag.embeddings import generate_embeddings
+from app.modules.rag.vector.embeddings import generate_embeddings
 from app.modules.rag.parsers.docling_parser import DoclingParser
 from app.modules.rag.parsers.document_normalizer import DocumentNormalizer
 from app.schemas.chunk import ChildChunk, ParentChunk

@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.schema import CreateSchema, DropSchema
 
 from app.db.base import Base
+from app.modules.auth.models import User
 from app.db.models import Document, DocumentChildChunk, DocumentChunk
 from app.db.models.chunker.document import DocumentStatus
 from app.modules.rag import orchestrator as rag
@@ -39,6 +40,7 @@ class IndexingTests(unittest.IsolatedAsyncioTestCase):
             await conn.run_sync(
                 Base.metadata.create_all,
                 tables=[
+                    User.__table__,
                     Document.__table__,
                     DocumentChunk.__table__,
                     DocumentChildChunk.__table__,

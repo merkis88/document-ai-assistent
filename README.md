@@ -23,7 +23,7 @@ flowchart TD
 1. Оркестратор атомарно переводит документ из `uploaded` или `failed` в `processing`. Повторный вызов для `processing` или `ready` пропускается.
 2. [DoclingParser](app/modules/rag/parsers/docling_parser.py) читает файл, а [DocumentNormalizer](app/modules/rag/parsers/document_normalizer.py) выделяет заголовки, текст, списки и таблицы. Синхронный разбор и разбиение выполняются через `asyncio.to_thread`.
 3. [DocumentChunker](app/modules/rag/chunker/document_chunker.py) собирает фрагменты с привязкой к страницам и разделам. [ChildChunker](app/modules/rag/chunker/child_chunker.py) делит каждый из них на короткие фрагменты для поиска.
-4. [generate_embeddings](app/modules/rag/embeddings.py) отправляет тексты дочерних чанков в OpenAI пакетами. Оркестратор проверяет количество векторов, их размерность и отсутствие `NaN` и бесконечностей.
+4. [generate_embeddings](app/modules/rag/vector/embeddings.py) отправляет тексты дочерних чанков в OpenAI пакетами. Оркестратор проверяет количество векторов, их размерность и отсутствие `NaN` и бесконечностей.
 5. В одной транзакции оркестратор блокирует строку документа, проверяет статус, заменяет прежние чанки и выставляет `ready`. Если сохранение завершается ошибкой, транзакция откатывается.
 
 ### Зачем нужны два уровня чанков

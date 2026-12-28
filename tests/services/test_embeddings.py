@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import httpx
 from openai import APIConnectionError, APIStatusError
 
-from app.modules.rag import embeddings
+from app.modules.rag.vector import embeddings
 
 
 def make_status_error(

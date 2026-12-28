@@ -3,6 +3,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 from sqlalchemy import (
+    BigInteger,
     DateTime,
     Enum as SAEnum,
     ForeignKey,
@@ -25,6 +26,7 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, index=True)
     username: Mapped[str] = mapped_column(String(50), unique=True, index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
